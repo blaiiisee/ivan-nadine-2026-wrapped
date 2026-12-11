@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
-import { ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, Volume2, VolumeX } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Gallery, Guess, Reveal, StoryArtwork } from './views'
 import { dates, photoUrl, story, type DateId, type QuizId } from './story'
+import { useStoryAudio } from './useStoryAudio'
 
 type GuessState = { value: string; checked: boolean }
 
@@ -51,6 +52,7 @@ const interactive = 'button, a, input, form, label, [data-local-gesture]'
 export function App() {
   const [session, setSession] = useState(readSession)
   const [direction, setDirection] = useState(1)
+  const { music, fallbackEffect, muted, toggleSound, playTransition } = useStoryAudio()
   const surface = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const previousStep = useRef(session.step)
@@ -102,6 +104,9 @@ export function App() {
   }, [page.kind])
 
   function move(offset: number) {
+    if (!(dateResponseOpen && offset < 0) && step + offset >= 0 && step + offset < story.length) {
+      playTransition(offset)
+    }
     setDirection(offset)
     setSession((current) => ({
       ...current,
@@ -111,6 +116,7 @@ export function App() {
   }
 
   function replay() {
+    playTransition(1)
     setDirection(1)
     setSession(freshSession)
   }
@@ -132,6 +138,7 @@ export function App() {
   }
 
   function chooseDate(date: DateId) {
+    if (date === 'other') playTransition(1)
     setDirection(1)
     setSession((current) => ({
       ...current,
@@ -143,6 +150,8 @@ export function App() {
 
   return (
     <div className="viewport">
+      <audio ref={music} loop preload="metadata" src={`${import.meta.env.BASE_URL}audio/forget-me-not.mp3`} />
+      <audio ref={fallbackEffect} preload="none" src={`${import.meta.env.BASE_URL}audio/transition-whoosh.wav`} />
       <div className="desk-art" aria-hidden="true"><i /><i /><i /></div>
       <div className={`stage theme-${page.theme}`} onKeyDown={handleKeys} ref={stage}>
         <header className="story-header">
@@ -155,7 +164,12 @@ export function App() {
             <button className="back-button" disabled={step === 0} onClick={() => move(-1)}>
               <ArrowLeft size={16} aria-hidden="true" /> Back
             </button>
-            <span className="nav-count" aria-hidden="true">{ordinal(step + 1)} / {story.length}</span>
+            <div className="story-meta">
+              <span className="nav-count" aria-hidden="true">{ordinal(step + 1)} / {story.length}</span>
+              <button className="sound-button" onClick={toggleSound} aria-label={muted ? 'Unmute sound' : 'Mute sound'}>
+                {muted ? <VolumeX size={18} aria-hidden="true" /> : <Volume2 size={18} aria-hidden="true" />}
+              </button>
+            </div>
           </div>
         </header>
 

@@ -106,6 +106,19 @@ h1, h2, p { margin: 0; }
 
 .back-button:disabled { opacity: 0.51; }
 .nav-count { font: 700 12px/1.2 var(--mono); letter-spacing: 0.07em; }
+.story-meta { display: flex; align-items: center; gap: 8px; }
+.sound-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+}
+.sound-button[aria-label="Unmute sound"] { opacity: 0.62; }
 .story-surface { min-width: 0; overflow: hidden auto; scrollbar-width: none; overscroll-behavior: contain; outline: none; }
 .story-surface::-webkit-scrollbar { display: none; }
 .scene { display: grid; min-height: 100%; min-width: 0; }

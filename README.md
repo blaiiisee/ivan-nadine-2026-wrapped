@@ -6,6 +6,8 @@ Add your photos using the [photo naming guide](public/photos/README.md). Change 
 
 Run `npm run build` for the static site in `dist/`, or `npm run build -- --base=/wrapped/` to serve it from `/wrapped/`. Rebuild and redeploy after adding photos to a hosted copy.
 
+The soundtrack is [“Forget Me Not” by Kistol](https://opengameart.org/content/forget-me-not), released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The included MP3 is a quieter encode of the looped version. The transition whoosh is synthesized, with a WAV fallback for browsers without Web Audio.
+
 ## Netlify
 
 The [live site](https://ivan-nadine-2026-wrapped.netlify.app/) uses a manual deploy. To update it, run `npm run build` and upload the new `dist/` folder in the existing Netlify project's **Deploys** tab.
