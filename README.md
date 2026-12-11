@@ -8,4 +8,6 @@ Run `npm run build` for the static site in `dist/`, or `npm run build -- --base=
 
 ## Netlify
 
-Import the GitHub repository and choose `main` as the production branch. Netlify reads the build command, publish folder, and Node version from [`netlify.toml`](netlify.toml). Commit photos under `public/photos/` and push to `main` to publish them with the next deploy.
+The [live site](https://ivan-nadine-2026-wrapped.netlify.app/) uses a manual deploy. To update it, run `npm run build` and upload the new `dist/` folder in the existing Netlify project's **Deploys** tab.
+
+For automatic deploys, give the Netlify GitHub app access to this repository, link the repository from the existing Netlify project, and choose `main` as the production branch. Netlify reads the build command, publish folder, and Node version from [`netlify.toml`](netlify.toml).
