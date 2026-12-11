@@ -65,10 +65,10 @@ export const story: readonly StoryPage[] = [
 ]
 
 export const dates = [
-  { id: 'bantayan', title: 'Bantayan Island', theme: 'blue', photo: { file: '13a-bantayan-island.jpg', alt: 'Our Bantayan Island date' } },
-  { id: 'valentines', title: 'Valentine’s', theme: 'pink', photo: { file: '13b-valentines.jpg', alt: 'Our Valentine’s date' } },
-  { id: 'pinto', title: 'Pinto Art Museum Part 2', theme: 'lime', photo: { file: '13c-pinto-art-museum.jpg', alt: 'Our second Pinto Art Museum date' } },
-  { id: 'gabriela', title: 'Gabriela: The Musical', theme: 'peach', photo: { file: '13d-gabriela-the-musical.jpg', alt: 'Our date at Gabriela: The Musical' } },
+  { id: 'bantayan', title: 'Bantayan Island', theme: 'blue', response: 'I loved our first flight together! Definitely one of our core memories.', photo: { file: '13a-bantayan-island.jpg', alt: 'Our Bantayan Island date' } },
+  { id: 'valentines', title: 'Valentine’s', theme: 'pink', response: 'These were probably my best flowers, and my best restaurant pick scenery-wise!', photo: { file: '13b-valentines.jpg', alt: 'Our Valentine’s date' } },
+  { id: 'pinto', title: 'Pinto Art Museum Part 2', theme: 'lime', response: 'Pinto was so nice, we had to go there twice, right?', photo: { file: '13c-pinto-art-museum.jpg', alt: 'Our second Pinto Art Museum date' } },
+  { id: 'gabriela', title: 'Gabriela: The Musical', theme: 'peach', response: 'Your wish granted, and a newly-formed appreciation from me!', photo: { file: '13d-gabriela-the-musical.jpg', alt: 'Our date at Gabriela: The Musical' } },
   { id: 'other', title: 'Other: Text me!', theme: 'cream', photo: { file: '13e-other-date.jpg', alt: 'A candid photo of us' } },
 ] as const
 

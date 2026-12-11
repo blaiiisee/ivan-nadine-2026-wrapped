@@ -200,11 +200,13 @@ const textPrompt = 'My favorite date was…'
 const recipientOverride = import.meta.env.VITE_IVAN_SMS_NUMBER?.trim() ?? ''
 const smsHref = `sms:${/^\+[1-9]\d{6,14}$/.test(recipientOverride) ? recipientOverride : ivanSmsNumber}`
 
-export function Gallery({ active, favorite, onBrowse, onChoose }: {
+export function Gallery({ active, favorite, responseOpen, onBrowse, onChoose, onContinue }: {
   active: number
   favorite: DateId | null
+  responseOpen: boolean
   onBrowse: (index: number) => void
   onChoose: (date: DateId) => void
+  onContinue: () => void
 }) {
   const reduced = useReducedMotion()
   const [copyStatus, setCopyStatus] = useState('')
@@ -222,6 +224,19 @@ export function Gallery({ active, favorite, onBrowse, onChoose }: {
     } catch {
       setCopyStatus('Select the prompt above to copy it.')
     }
+  }
+
+  if (responseOpen && 'response' in date) {
+    return (
+      <article className="gallery date-response">
+        <div className={`response-photo theme-${date.theme}`}><PhotoEntrance photo={date.photo} /></div>
+        <Entrance className="response-copy">
+          <h1 tabIndex={-1} ref={(heading) => heading?.focus({ preventScroll: true })}>{date.title}</h1>
+          <p>{date.response}</p>
+        </Entrance>
+        <button className="action primary" onClick={onContinue}>Continue</button>
+      </article>
+    )
   }
 
   return (

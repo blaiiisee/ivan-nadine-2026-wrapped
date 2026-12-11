@@ -431,6 +431,19 @@ h1, h2, p { margin: 0; }
 
 .gallery { display: grid; align-content: center; gap: clamp(7px, 1.5cqh, 15px); padding-inline: 21px; }
 .gallery h1 { font-weight: 900; font-size: min(12cqw, 7.4cqh); line-height: 0.92; letter-spacing: -0.075em; }
+.date-response { gap: clamp(14px, 2.5cqh, 24px); }
+.response-photo {
+  width: 90%;
+  height: clamp(132px, 35cqh, 326px);
+  justify-self: center;
+  padding: 6px;
+  border: 2px solid var(--ink);
+  background: var(--canvas);
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: rotate(-3deg);
+}
+.response-copy h1 { outline: none; }
+.response-copy p { margin-top: 10px; font-size: clamp(18px, 5.3cqw, 23px); line-height: 1.18; font-weight: 650; }
 .carousel-window { overflow: hidden; margin-right: -21px; touch-action: pan-y; user-select: none; }
 .carousel-track { display: flex; gap: 12px; }
 .date-card {

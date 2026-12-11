@@ -11,6 +11,7 @@ type Session = {
   guesses: Record<QuizId, GuessState>
   card: number
   favorite: DateId | null
+  dateResponseOpen?: boolean
 }
 
 const storageKey = 'ivan-nadine-wrapped-2026'
@@ -56,6 +57,7 @@ export function App() {
   const reducedMotion = useReducedMotion()
   const { step } = session
   const page = story[step]
+  const dateResponseOpen = page.kind === 'gallery' && session.dateResponseOpen === true
   const tapToAdvance = page.kind !== 'guess' && page.kind !== 'gallery' && page.kind !== 'ending'
 
   useEffect(() => {
@@ -103,7 +105,8 @@ export function App() {
     setDirection(offset)
     setSession((current) => ({
       ...current,
-      step: Math.min(story.length - 1, Math.max(0, current.step + offset)),
+      dateResponseOpen: false,
+      step: dateResponseOpen && offset < 0 ? current.step : Math.min(story.length - 1, Math.max(0, current.step + offset)),
     }))
   }
 
@@ -130,7 +133,12 @@ export function App() {
 
   function chooseDate(date: DateId) {
     setDirection(1)
-    setSession((current) => ({ ...current, favorite: date, step: current.step + 1 }))
+    setSession((current) => ({
+      ...current,
+      favorite: date,
+      dateResponseOpen: date !== 'other',
+      step: date === 'other' ? current.step + 1 : current.step,
+    }))
   }
 
   return (
@@ -176,8 +184,10 @@ export function App() {
               <Gallery
                 active={session.card}
                 favorite={session.favorite}
+                responseOpen={dateResponseOpen}
                 onBrowse={(index) => setSession((current) => ({ ...current, card: index }))}
                 onChoose={chooseDate}
+                onContinue={() => move(1)}
               />
             ) : 'photo' in page ? <StoryArtwork page={page} onReplay={replay} /> : null}
           </motion.div>
